@@ -1,503 +1,245 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <!-- Meta viewport CORREGIDO - sin bloquear zoom -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sudoku 4x4 - Móvil Funcional</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            text-align: center;
-            background: linear-gradient(135deg, #1f1c2c, #928dab);
-            color: white;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
-        }
-
-        h1 {
-            font-size: 32px;
-            margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        #tablero {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            width: 100%;
-            max-width: 380px;
-            margin: 15px auto;
-            background: rgba(255,255,255,0.1);
-            padding: 15px;
-            border-radius: 20px;
-        }
-
-        /* Estilo de las celdas - OPTIMIZADO PARA MÓVIL */
-        .celda {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            font-size: 32px;
-            text-align: center;
-            border-radius: 12px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            outline: none;
-            background: white;
-            color: #333;
-            font-weight: bold;
-            transition: all 0.2s;
-            /* Importante para móvil */
-            -webkit-appearance: none;
-            appearance: none;
-            -moz-appearance: textfield;
-            user-select: text;
-            -webkit-user-select: text;
-        }
-
-        /* Quitar flechas en inputs numéricos */
-        .celda::-webkit-outer-spin-button,
-        .celda::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-
-        .celda:focus {
-            transform: scale(1.02);
-            background: #e3f2fd;
-            border-color: #2196f3;
-            box-shadow: 0 0 10px rgba(33, 150, 243, 0.5);
-        }
-
-        .fijo {
-            background: #ffd54f;
-            color: #000;
-            border-color: #ffb300;
-        }
-
-        .error {
-            background: #ef5350;
-            color: white;
-            border-color: #d32f2f;
-        }
-
-        .correcto {
-            background: #66bb6a;
-            color: white;
-            border-color: #388e3c;
-        }
-
-        #botones {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin: 15px 0;
-            width: 100%;
-        }
-
-        button {
-            padding: 15px 30px;
-            font-size: 18px;
-            font-weight: bold;
-            border: none;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            min-width: 150px;
-            /* Mejora para móvil */
-            -webkit-appearance: none;
-            appearance: none;
-            touch-action: manipulation;
-        }
-
-        #verificar {
-            background: #4caf50;
-            color: white;
-        }
-
-        #reiniciar {
-            background: #2196f3;
-            color: white;
-        }
-
-        button:active {
-            transform: scale(0.95);
-        }
-
-        #mensaje {
-            font-size: 18px;
-            margin: 15px 0;
-            font-weight: bold;
-            padding: 10px 25px;
-            border-radius: 30px;
-            background: rgba(0,0,0,0.3);
-            /* Versión compatible con Safari */
-            background: rgba(0,0,0,0.3);
-            max-width: 380px;
-            width: 100%;
-        }
-
-        /* Responsive */
-        @media (max-width: 480px) {
-            h1 { font-size: 26px; }
-            #tablero { 
-                max-width: 320px; 
-                padding: 10px; 
-                gap: 5px;
-            }
-            .celda { 
-                font-size: 28px; 
-            }
-            button { 
-                width: 100%; 
-                max-width: 280px; 
-                padding: 18px 20px;
-                font-size: 20px;
-            }
-            #botones { 
-                flex-direction: column; 
-                align-items: center; 
-            }
-        }
-
-        @media (max-width: 350px) {
-            #tablero { max-width: 280px; }
-            .celda { font-size: 24px; }
-        }
-
-        .footer {
-            font-size: 12px;
-            opacity: 0.7;
-            margin-top: 10px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Procesamiento de Imágenes en MATLAB · Tema 4.5</title>
+<style>
+:root{--bg:#f6f3f5;--card:#fff;--tx:#1d1a22;--mut:#5d5864;--pri:#6d1d45;--acc:#0f8a8a;--bd:#e4dce1;--code:#1e1b26;--ct:#f1eef5;--bg2:#f3e6ee;--bt:#6d1d45;--warn:#fff4dc;--wt:#7a4b00;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15121a;--card:#1f1b27;--tx:#f1eef5;--mut:#aaa3b3;--pri:#e58ab8;--acc:#4fd1c5;--bd:#352f40;--code:#0d0b11;--bg2:#3a2431;--bt:#f3b6d4;--warn:#3a2f14;--wt:#ffd98a}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.bar{height:4px;background:var(--bd)}.bar i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+main{flex:1;position:relative;min-height:0}
+.slide{position:absolute;inset:0;padding:24px clamp(16px,5vw,64px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(24px);transition:.3s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.in{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,52px);line-height:1.1;margin:.2em 0;color:var(--pri)}
+h2{font-size:clamp(22px,3.4vw,32px);margin:0 0 2px;color:var(--pri)}
+h3{margin:0 0 8px;font-size:17px}
+.sub{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.hl{border-left:5px solid var(--acc)}
+.warn{background:var(--warn);color:var(--wt);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600}
+.b{display:inline-block;font:600 13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg2);color:var(--bt);padding:2px 8px;border-radius:999px;margin:2px 2px 2px 0}
+.tag{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;margin:0 8px 6px 0;vertical-align:middle}
+ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
+pre{background:var(--code);color:var(--ct);padding:12px 14px;border-radius:10px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.k{color:#ff9ac8}.c{color:#8f89a0}.s{color:#8be0b4}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;min-width:560px}
+th{background:var(--pri);color:#fff;text-align:left;padding:9px 12px}
+td{padding:9px 12px;border-top:1px solid var(--bd);vertical-align:top}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:7px 12px;font-weight:600}
+.ar{color:var(--acc);font-weight:700}
+.cover{min-height:100%;display:flex;align-items:center}
+.pill{display:inline-block;background:var(--pri);color:#fff;padding:4px 12px;border-radius:999px;font-size:14px;margin-bottom:10px}
+.meta{margin-top:18px;display:grid;gap:6px;color:var(--mut)}.meta b{color:var(--tx)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(12px,4vw,40px);background:var(--card);border-top:1px solid var(--bd)}
+button.nb{font:600 15px system-ui,sans-serif;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+button.nb:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--bd);cursor:pointer}.dots i.on{background:var(--pri)}
+#cnt{font-weight:700;min-width:48px;text-align:center}
+.fig{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:12px 0}.fig figure{margin:0;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px}.fig svg{width:100%;display:block;border-radius:6px}.fig figcaption{font:600 12px ui-monospace,Menlo,Consolas,monospace;text-align:center;margin-top:5px;color:var(--mut)}.ft{font-weight:700;color:var(--pri);margin:14px 0 0}.win{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font:13px ui-monospace,Menlo,Consolas,monospace}.win i{font-style:normal;background:var(--bg2);color:var(--bt);padding:2px 8px;border-radius:6px}.ok{color:var(--acc);font-weight:700}
+@media (max-width:560px){.dots{display:none}}
+</style>
 </head>
 <body>
+<div class="bar"><i id="pg"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="cs"><circle cx="40" cy="35" r="16"/><circle cx="100" cy="28" r="11"/><circle cx="70" cy="68" r="20"/><circle cx="125" cy="70" r="13"/></g><filter id="sal"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="3"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 9 0 -5.4"/></filter><filter id="pep"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 0 3.4"/></filter></defs></svg>
+<main>
 
-    <h1>🧩 Sudoku 4x4</h1>
-    
-    <div id="tablero"></div>
-    
-    <div id="botones">
-        <button id="verificar">✔ Verificar</button>
-        <button id="reiniciar">🔄 Reiniciar</button>
-    </div>
-    
-    <div id="mensaje"></div>
-    
-    <div class="footer">
-        Toca las celdas vacías para escribir • Solo números 1-4
-    </div>
+<section class="slide on"><div class="in cover"><div>
+<span class="pill">Unidad IV · Herramientas Computacionales</span>
+<h1>Procesamiento de Imágenes en MATLAB</h1>
+<h2>Tema 4.5 · Incisos A–E</h2>
+<div class="meta"><div><b>Institución:</b> UPIIH – IPN</div><div><b>Equipo:</b> 5</div><div><b>Integrantes:</b> Garnica Oscar · Hernandez Perez Luis Fernando · Leon Porras Vicente Farid</div><div><b>Profesor:</b> Dr. Abraham Escobar Pío</div></div>
+</div></div></section>
 
-    <script>
-        // =============================================
-        // LÓGICA DEL SUDOKU - VERSIÓN MÓVIL FUNCIONAL
-        // =============================================
-        
-        let solucion = [];
-        let puzzle = [];
+<section class="slide"><div class="in">
+<h2>Panorama y arquitectura en App Designer</h2>
+<p class="sub">Cada botón es un callback; las propiedades privadas pasan la imagen de uno a otro.</p>
+<div class="flow"><span class="st"><span class="b">A</span>Importar</span><span class="ar">→</span><span class="st"><span class="b">B</span>Preprocesar</span><span class="ar">→</span><span class="st"><span class="b">C</span>Segmentar</span><span class="ar">→</span><span class="st"><span class="b">D</span>Montaje</span><span class="ar">→</span><span class="st"><span class="b">E</span>Guardar .jpg</span></div>
+<div class="grid">
+<div class="card hl"><h3>Propiedades privadas</h3>
+<pre><span class="k">properties</span> (Access = private)
+  ImgOriginal   <span class="c">% A: imagen cargada</span>
+  ImgFiltrada   <span class="c">% B: preprocesada</span>
+  ImgResultado  <span class="c">% C: bordes/segmentación</span>
+<span class="k">end</span></pre></div>
+<div class="card"><h3>Callbacks por inciso</h3>
+<ul><li><span class="b">A</span><code>CargarButtonPushed</code></li><li><span class="b">B</span><code>PreprocesarButtonPushed</code></li><li><span class="b">C</span><code>SegmentarButtonPushed</code></li><li><span class="b">D</span><code>MontajeButtonPushed</code></li><li><span class="b">E</span><code>GuardarButtonPushed</code></li></ul></div>
+</div>
+<p class="sub" style="margin-top:12px">Interfaz: <code>UIAxes</code>, panel de montaje, 5 botones, <code>DropDown</code> de métodos y <code>Slider</code> (0.01 a 0.99).</p>
+</div></section>
 
-        // Función para validar si un número puede colocarse
-        function esValido(tablero, fila, columna, numero) {
-            // Verificar fila
-            for (let j = 0; j < 4; j++) {
-                if (tablero[fila][j] === numero) return false;
-            }
-            
-            // Verificar columna
-            for (let i = 0; i < 4; i++) {
-                if (tablero[i][columna] === numero) return false;
-            }
-            
-            // Verificar cuadrante 2x2
-            let filaInicio = Math.floor(fila / 2) * 2;
-            let columnaInicio = Math.floor(columna / 2) * 2;
-            
-            for (let i = 0; i < 2; i++) {
-                for (let j = 0; j < 2; j++) {
-                    if (tablero[filaInicio + i][columnaInicio + j] === numero) return false;
-                }
-            }
-            
-            return true;
-        }
+<section class="slide"><div class="in">
+<h2><span class="tag">A</span>Importación y visualización</h2>
+<p class="sub">Elegir archivo, leerlo como matriz y mostrarlo.</p>
+<div class="grid">
+<div class="card hl"><h3>Pasos</h3>
+<ul><li><span class="b">uigetfile</span> filtra <code>*.jpg;*.png;*.tif</code></li><li>Cancelar → <code>isequal(arch, 0)</code> y <code>return</code></li><li><span class="b">imread</span> con <code>fullfile(ruta, arch)</code></li><li>Guardar en <code>app.ImgOriginal</code></li><li><span class="b">im2gray</span> → escala de grises</li><li><span class="b">imbinarize</span> → versión binaria</li><li><span class="b">imshow</span> en <code>app.UIAxes</code></li></ul></div>
+<div class="card"><h3>Código</h3>
+<pre>[arch, ruta] = uigetfile( ...
+  {<span class="s">'*.jpg;*.png;*.tif'</span>, <span class="s">'Imágenes'</span>});
+<span class="k">if</span> isequal(arch, 0), <span class="k">return</span>; <span class="k">end</span>
+I = imread(fullfile(ruta, arch));
+app.ImgOriginal = I;
+app.ImgFiltrada = im2gray(I);
+imshow(I, <span class="s">'Parent'</span>, app.UIAxes);</pre></div>
+</div>
+<p class="ft">Así se ve al ejecutar (simulación)</p>
+<div class="fig">
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#2b3340"/><use href="#cs" fill="#c8a15a" stroke="#e6c98a"/></svg><figcaption>imread → RGB</figcaption></figure>
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#333"/><use href="#cs" fill="#bbb" stroke="#999"/></svg><figcaption>im2gray</figcaption></figure>
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#000"/><use href="#cs" fill="#fff"/></svg><figcaption>imbinarize</figcaption></figure>
+</div></div></section>
 
-        // Resolver Sudoku con backtracking
-        function resolver(tablero, fila = 0, columna = 0) {
-            if (fila === 4) return true;
-            
-            let siguienteFila = columna === 3 ? fila + 1 : fila;
-            let siguienteColumna = columna === 3 ? 0 : columna + 1;
-            
-            if (tablero[fila][columna] !== 0) {
-                return resolver(tablero, siguienteFila, siguienteColumna);
-            }
-            
-            // Probar números del 1 al 4 en orden aleatorio
-            let numeros = [1, 2, 3, 4];
-            for (let i = numeros.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [numeros[i], numeros[j]] = [numeros[j], numeros[i]];
-            }
-            
-            for (let num of numeros) {
-                if (esValido(tablero, fila, columna, num)) {
-                    tablero[fila][columna] = num;
-                    
-                    if (resolver(tablero, siguienteFila, siguienteColumna)) {
-                        return true;
-                    }
-                    
-                    tablero[fila][columna] = 0;
-                }
-            }
-            
-            return false;
-        }
+<section class="slide"><div class="in">
+<h2><span class="tag">B</span>Preprocesamiento: ruido y contraste</h2>
+<p class="sub">Limpiar la imagen antes de segmentar.</p>
+<div class="grid">
+<div class="card hl"><h3><code>medfilt2</code> · sal y pimienta</h3><p style="margin:0">Reemplaza valores extremos (0 o 255) por la mediana vecina y conserva bordes nítidos.</p></div>
+<div class="card hl"><h3><code>imgaussfilt</code> · gaussiano</h3><p style="margin:0">Suaviza variaciones aleatorias; se controla con <code>sigma</code>.</p></div>
+<div class="card hl"><h3><code>imadjust</code> · contraste</h3><p style="margin:0">Estira el rango dinámico de intensidades para preparar la segmentación.</p></div>
+</div>
+<pre>I_gris = im2gray(app.ImgOriginal);
+I_sin_ruido = medfilt2(I_gris, [3 3]);
+app.ImgFiltrada = imadjust(I_sin_ruido);
+<span class="c">% Gaussiano: imgaussfilt(I_gris, sigma)</span></pre>
+<p class="ft">Así se ve al ejecutar (simulación)</p>
+<div class="fig">
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#333"/><use href="#cs" fill="#bbb" stroke="#999"/><rect width="160" height="100" filter="url(#sal)"/><rect width="160" height="100" filter="url(#pep)"/></svg><figcaption>con ruido sal y pimienta</figcaption></figure>
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#333"/><use href="#cs" fill="#bbb" stroke="#999"/></svg><figcaption>medfilt2 [3 3]</figcaption></figure>
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#0d0d0d"/><use href="#cs" fill="#f0f0f0" stroke="#fff"/></svg><figcaption>imadjust (más contraste)</figcaption></figure>
+</div>
+<div class="warn">Reto: <code>eight.tif</code> con <code>imnoise(I, 'salt &amp; pepper', 0.03)</code>, luego limpiar con <code>medfilt2</code>.</div>
+</div></section>
 
-        // Generar una solución completa
-        function generarSolucion() {
-            let tablero = [
-                [0, 0, 0, 0],
-                [0, 0, 0, 0],
-                [0, 0, 0, 0],
-                [0, 0, 0, 0]
-            ];
-            
-            resolver(tablero);
-            return tablero;
-        }
+<section class="slide"><div class="in">
+<h2><span class="tag">C</span>Bordes, segmentación y conteo</h2>
+<p class="sub">Elige el método según lo que necesites detectar.</p>
+<div class="tw"><table>
+<tr><th>Función</th><th>Qué hace</th><th>Dato clave</th></tr>
+<tr><td><span class="b">edge</span> Sobel / Prewitt</td><td>Bordes por gradiente</td><td>Rápido, sensible al ruido</td></tr>
+<tr><td><span class="b">edge</span> Canny</td><td>Suavizado gaussiano + doble umbral</td><td>Conserva bordes débiles conectados</td></tr>
+<tr><td><span class="b">imbinarize</span> + <span class="b">graythresh</span></td><td>Umbral de Otsu → binaria</td><td>Umbral normalizado en <b>[0, 1]</b></td></tr>
+<tr><td><span class="b">imsegkmeans</span><code>(I, k)</code></td><td>Agrupa píxeles en k clases</td><td>En la app: k = 3</td></tr>
+<tr><td><span class="b">bwlabel</span> / <span class="b">regionprops</span></td><td>Etiqueta y mide objetos</td><td><code>BoundingBox</code> y centroide</td></tr>
+</table></div>
+<pre style="margin-top:12px">BW = imbinarize(I, graythresh(I));     <span class="c">% Otsu</span>
+[~, n] = bwlabel(BW);                  <span class="c">% n = piezas</span>
+app.ImgResultado = uint8(BW) * 255;</pre>
+<p class="ft">Así se ve al ejecutar (simulación)</p>
+<div class="fig">
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#333"/><use href="#cs" fill="#bbb" stroke="#999"/></svg><figcaption>Original</figcaption></figure>
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#000"/><use href="#cs" fill="none" stroke="#fff" stroke-width="1.5"/></svg><figcaption>edge Canny</figcaption></figure>
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#000"/><use href="#cs" fill="#fff"/></svg><figcaption>Otsu</figcaption></figure>
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#333"/><use href="#cs" fill="#bbb" stroke="#999"/><g fill="none" stroke="#1fb3b3" stroke-width="1.5"><rect x="24" y="19" width="32" height="32"/><rect x="89" y="17" width="22" height="22"/><rect x="50" y="48" width="40" height="40"/><rect x="112" y="57" width="26" height="26"/></g><g fill="#ff9d2e"><circle cx="40" cy="35" r="2.5"/><circle cx="100" cy="28" r="2.5"/><circle cx="70" cy="68" r="2.5"/><circle cx="125" cy="70" r="2.5"/></g></svg><figcaption>regionprops</figcaption></figure>
+</div>
+<div class="win">Etiqueta en la app: <i>Piezas detectadas: 4</i> (imagen de ejemplo con 4 piezas)</div>
+<div class="warn">Ejemplo: <code>coins.png</code> → 10 monedas contadas, cada una con su caja y centroide.</div>
+</div></section>
 
-        // Crear puzzle a partir de la solución
-        function crearPuzzle(sol) {
-            // Copia profunda del array
-            let puzzle = JSON.parse(JSON.stringify(sol));
-            
-            // Dejar aproximadamente la mitad de celdas vacías
-            for (let i = 0; i < 4; i++) {
-                for (let j = 0; j < 4; j++) {
-                    if (Math.random() < 0.5) {
-                        puzzle[i][j] = 0;
-                    }
-                }
-            }
-            
-            return puzzle;
-        }
+<section class="slide"><div class="in">
+<h2><span class="tag">D</span>Montaje múltiple</h2>
+<p class="sub">Comparar las etapas lado a lado: original, filtrada y resultado.</p>
+<div class="grid">
+<div class="card hl"><h3><code>montage</code></h3><p style="margin:0 0 6px">Agrupa varias matrices en una sola vista.</p>
+<pre>montage({app.ImgOriginal, ...
+  app.ImgFiltrada, app.ImgResultado}, ...
+  <span class="s">'Size'</span>, [1 3], <span class="s">'Parent'</span>, app.UIAxes);</pre></div>
+<div class="card hl"><h3><code>tiledlayout</code> + <code>nexttile</code></h3><p style="margin:0 0 6px">Permite un título por cada celda.</p>
+<pre>t = tiledlayout(app.Panel, 1, 3);
+nexttile(t); imshow(app.ImgOriginal);
+title(<span class="s">'Original'</span>)</pre></div>
+</div>
+<p class="ft">Así se ve al ejecutar (simulación del UIAxes con montage 1x3)</p>
+<div class="fig" style="grid-template-columns:repeat(3,1fr)">
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#2b3340"/><use href="#cs" fill="#c8a15a" stroke="#e6c98a"/></svg><figcaption>ImgOriginal</figcaption></figure>
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#0d0d0d"/><use href="#cs" fill="#f0f0f0"/></svg><figcaption>ImgFiltrada</figcaption></figure>
+<figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#000"/><use href="#cs" fill="none" stroke="#fff" stroke-width="1.5"/></svg><figcaption>ImgResultado</figcaption></figure>
+</div>
+<div class="warn">Regla: <code>subplot()</code> NO es compatible con <code>UIAxes</code> en App Designer.</div>
+</div></section>
 
-        // Dibujar el tablero
-        function dibujarTablero(tablero) {
-            const contenedor = document.getElementById('tablero');
-            contenedor.innerHTML = '';
-            
-            for (let i = 0; i < 4; i++) {
-                for (let j = 0; j < 4; j++) {
-                    const input = document.createElement('input');
-                    
-                    // Configuración CRÍTICA para móvil
-                    input.type = 'text';  // Cambiado de 'tel' a 'text' para mejor compatibilidad
-                    input.inputMode = 'numeric';  // Muestra teclado numérico
-                    input.pattern = '[1-4]*';
-                    
-                    input.className = 'celda';
-                    input.dataset.fila = i;
-                    input.dataset.columna = j;
-                    input.maxLength = 1;
-                    
-                    // Deshabilitar autocompletado y sugerencias
-                    input.autocomplete = 'off';
-                    input.autocorrect = 'off';
-                    input.autocapitalize = 'off';
-                    input.spellcheck = false;
-                    
-                    if (tablero[i][j] !== 0) {
-                        input.value = tablero[i][j];
-                        input.readOnly = true;
-                        input.classList.add('fijo');
-                    }
-                    
-                    // Eventos
-                    input.addEventListener('input', manejarInput);
-                    input.addEventListener('keydown', manejarKeydown);
-                    input.addEventListener('focus', function() {
-                        // Para móvil, asegurar que el input es visible
-                        setTimeout(() => {
-                            this.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }, 300);
-                    });
-                    
-                    contenedor.appendChild(input);
-                }
-            }
-        }
+<section class="slide"><div class="in">
+<h2><span class="tag">E</span>Exportación a .jpg</h2>
+<p class="sub">Elegir ruta y guardar sin errores.</p>
+<div class="grid">
+<div class="card hl"><h3>Pasos</h3>
+<ul><li><span class="b">uiputfile</span><code>('*.jpg', 'Guardar resultado')</code></li><li>Validar cancelación o <code>ImgResultado</code> vacío</li><li>Si es <code>logical</code>: <code>uint8(BW) * 255</code></li><li><span class="b">imwrite</span> con <code>'Quality', 95</code></li></ul></div>
+<div class="card"><h3>Código</h3>
+<pre>[arch, ruta] = uiputfile(<span class="s">'*.jpg'</span>, ...
+  <span class="s">'Guardar resultado'</span>);
+img = app.ImgResultado;
+<span class="k">if</span> islogical(img)
+  img = uint8(img) * 255;
+<span class="k">end</span>
+imwrite(img, fullfile(ruta, arch), ...
+  <span class="s">'Quality'</span>, 95);</pre></div>
+</div>
+<p class="ft">Así se ve al ejecutar (simulación)</p>
+<div class="grid">
+<div class="win"><b>Guardar resultado</b><br><br>Nombre: <i>resultado.jpg</i><br>Tipo: <i>*.jpg</i><br><br><span class="ok">✓ Guardado con Quality 95</span></div>
+<div class="fig" style="margin:0;grid-template-columns:1fr"><figure><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#000"/><use href="#cs" fill="#fff"/></svg><figcaption>resultado.jpg (uint8 × 255)</figcaption></figure></div>
+</div>
+<div class="warn">JPEG requiere <code>uint8</code> en [0..255]. Sin la conversión: error o imagen negra.</div>
+</div></section>
 
-        // Manejar entrada del usuario
-        function manejarInput(e) {
-            const input = e.target;
-            
-            // Solo permitir números 1-4
-            let valor = input.value.replace(/[^1-4]/g, '');
-            input.value = valor;
-            
-            // Validar errores después de cada cambio
-            setTimeout(validarErrores, 50);
-        }
+<section class="slide"><div class="in">
+<h2>Caso práctico y clave de examen</h2>
+<p class="sub">Control de calidad de piezas metálicas en banda transportadora.</p>
+<div class="flow"><span class="st">Cargar <code>coins.png</code> / piezas o tornillos</span><span class="ar">→</span><span class="st">Limpiar</span><span class="ar">→</span><span class="st">Segmentar y contar</span><span class="ar">→</span><span class="st">Montaje</span><span class="ar">→</span><span class="st"><code>resultado.jpg</code></span></div>
+<div class="tw"><table>
+<tr><th>#</th><th>Respuesta</th><th>Por qué</th></tr>
+<tr><td>1</td><td><b>c) Canny</b></td><td>Dos umbrales (fuerte y débil) reducen falsos bordes por ruido</td></tr>
+<tr><td>2</td><td><b>b) medfilt2</b></td><td>Sustituye extremos por la mediana de la vecindad 3x3</td></tr>
+<tr><td>3</td><td><b>c) [0, 1]</b></td><td><code>graythresh</code> devuelve un escalar normalizado (Otsu)</td></tr>
+<tr><td>4</td><td><b>montage o tiledlayout</b></td><td><code>subplot</code> no es compatible con App Designer</td></tr>
+<tr><td>5</td><td><b>uint8(BW) * 255</b></td><td>JPEG requiere enteros de 8 bits [0..255], no lógicos</td></tr>
+</table></div>
+<div class="warn">Entregable: probar con <code>coins.png</code> y una foto propia, exportar <code>resultado.jpg</code> y verificar el conteo en pantalla.</div>
+</div></section>
 
-        // Manejar teclas
-        function manejarKeydown(e) {
-            const tecla = e.key;
-            
-            // Permitir teclas de control
-            const teclasPermitidas = ['Backspace', 'Delete', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
-            
-            if (tecla.length === 1 && !/^[1-4]$/.test(tecla) && !teclasPermitidas.includes(tecla)) {
-                e.preventDefault();
-            }
-            
-            // Navegación con Enter
-            if (tecla === 'Enter') {
-                e.preventDefault();
-                const inputs = Array.from(document.querySelectorAll('.celda:not([readonly])'));
-                const index = inputs.indexOf(e.target);
-                if (index !== -1 && index < inputs.length - 1) {
-                    inputs[index + 1].focus();
-                } else if (index === inputs.length - 1) {
-                    inputs[0].focus();
-                }
-            }
-        }
-
-        // Validar errores en el tablero
-        function validarErrores() {
-            const celdas = document.querySelectorAll('.celda');
-            
-            // Quitar errores previos
-            celdas.forEach(c => c.classList.remove('error'));
-            
-            for (let i = 0; i < celdas.length; i++) {
-                const celda = celdas[i];
-                if (!celda.value) continue;
-                
-                const fila = parseInt(celda.dataset.fila);
-                const columna = parseInt(celda.dataset.columna);
-                const valor = celda.value;
-                
-                for (let j = i + 1; j < celdas.length; j++) {
-                    const otra = celdas[j];
-                    if (!otra.value) continue;
-                    
-                    const otraFila = parseInt(otra.dataset.fila);
-                    const otraColumna = parseInt(otra.dataset.columna);
-                    
-                    if (otra.value === valor) {
-                        // Misma fila
-                        if (fila === otraFila) {
-                            celda.classList.add('error');
-                            otra.classList.add('error');
-                        }
-                        // Misma columna
-                        if (columna === otraColumna) {
-                            celda.classList.add('error');
-                            otra.classList.add('error');
-                        }
-                        // Mismo cuadrante
-                        if (Math.floor(fila/2) === Math.floor(otraFila/2) && 
-                            Math.floor(columna/2) === Math.floor(otraColumna/2)) {
-                            celda.classList.add('error');
-                            otra.classList.add('error');
-                        }
-                    }
-                }
-            }
-        }
-
-        // Verificar si el Sudoku está correcto
-        function verificarCompleto() {
-            const celdas = document.querySelectorAll('.celda');
-            let completo = true;
-            
-            // Verificar que todas las celdas tengan valor
-            celdas.forEach(celda => {
-                if (!celda.value) completo = false;
-            });
-            
-            if (!completo) {
-                document.getElementById('mensaje').innerHTML = '❓ Completa todas las celdas primero';
-                return;
-            }
-            
-            // Verificar contra la solución
-            let correcto = true;
-            celdas.forEach(celda => {
-                const fila = parseInt(celda.dataset.fila);
-                const columna = parseInt(celda.dataset.columna);
-                const valor = parseInt(celda.value);
-                
-                if (valor !== solucion[fila][columna]) {
-                    correcto = false;
-                }
-            });
-            
-            const mensaje = document.getElementById('mensaje');
-            
-            if (correcto) {
-                mensaje.innerHTML = '🎉 ¡Felicidades! Sudoku completado correctamente';
-                celdas.forEach(c => c.classList.add('correcto'));
-            } else {
-                mensaje.innerHTML = '❌ Hay números incorrectos';
-            }
-        }
-
-        // Reiniciar juego
-        function reiniciarJuego() {
-            solucion = generarSolucion();
-            puzzle = crearPuzzle(solucion);
-            dibujarTablero(puzzle);
-            document.getElementById('mensaje').innerHTML = '';
-            
-            // Debug opcional
-            console.log('Nueva partida iniciada');
-        }
-
-        // =============================================
-        // INICIALIZACIÓN
-        // =============================================
-        
-        // Iniciar cuando el DOM esté listo
-        document.addEventListener('DOMContentLoaded', function() {
-            // Iniciar juego
-            reiniciarJuego();
-            
-            // Asignar eventos a botones
-            document.getElementById('verificar').addEventListener('click', verificarCompleto);
-            document.getElementById('reiniciar').addEventListener('click', reiniciarJuego);
-            
-            // Forzar reflow en iOS
-            if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
-                document.body.style.display = 'none';
-                document.body.offsetHeight;
-                document.body.style.display = 'flex';
-            }
-        });
-
-        // Prevenir comportamientos no deseados en inputs
-        document.addEventListener('touchstart', function(e) {
-            if (e.target.classList.contains('celda') && !e.target.readOnly) {
-                // Permitir foco normal
-                return true;
-            }
-        }, { passive: true });
-    </script>
+</main>
+<nav>
+<button class="nb" id="prev">← Anterior</button>
+<div style="display:flex;align-items:center;gap:14px"><div class="dots" id="dots"></div><span id="cnt">1 / 8</span></div>
+<button class="nb" id="next">Siguiente →</button>
+</nav>
+<script>
+(function(){
+var s=[].slice.call(document.querySelectorAll('.slide')),n=s.length,i=0;
+var cnt=document.getElementById('cnt'),pg=document.getElementById('pg'),dots=document.getElementById('dots');
+var prev=document.getElementById('prev'),next=document.getElementById('next');
+s.forEach(function(_,k){var d=document.createElement('i');d.onclick=function(){go(k)};dots.appendChild(d)});
+function go(k){
+i=Math.max(0,Math.min(n-1,k));
+s.forEach(function(e,j){e.classList.toggle('on',j===i);if(j===i)e.scrollTop=0});
+[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)});
+cnt.textContent=(i+1)+' / '+n;
+pg.style.width=((i+1)/n*100)+'%';
+prev.disabled=i===0;next.disabled=i===n-1;
+}
+prev.onclick=function(){go(i-1)};next.onclick=function(){go(i+1)};
+document.addEventListener('keydown',function(e){
+if(e.key==='ArrowRight'||e.key==='PageDown')go(i+1);
+else if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1);
+else if(e.key==='Home')go(0);else if(e.key==='End')go(n-1);
+});
+var x0=null;
+document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){
+if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
+if(Math.abs(dx)>60)go(dx<0?i+1:i-1);x0=null;
+});
+go(0);
+})();
+</script>
 </body>
 </html>
